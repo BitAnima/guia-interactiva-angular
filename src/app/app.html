@@ -1,4 +1,31 @@
-<div class="container mt-5">
-  <h1>Tutorial interactivo de Angular</h1>
-  <p class="lead">Mi primer "Hola, mundo" en Angular.</p>
+<div class="container-fluid">
+  <div class="row min-vh-100">
+    <nav class="col-12 col-md-3 col-lg-2 p-3 bg-body-tertiary border-end">
+      <h2 class="h5 mb-4">Guía Angular</h2>
+      <ul class="nav nav-pills flex-column gap-1">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/justificacion" routerLinkActive="active">1. Justificación</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/instalacion" routerLinkActive="active">2. Instalación</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/primeros-pasos" routerLinkActive="active">3. Primeros pasos</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/utilizacion" routerLinkActive="active">4. Utilización</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/funcionamiento" routerLinkActive="active">5. Funcionamiento</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/conclusiones" routerLinkActive="active">6. Conclusiones</a>
+        </li>
+      </ul>
+    </nav>
+
+    <main class="col-12 col-md-9 col-lg-10 p-4">
+      <router-outlet />
+    </main>
+  </div>
 </div>
