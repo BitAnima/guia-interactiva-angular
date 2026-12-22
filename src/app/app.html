@@ -1,31 +1,19 @@
-<div class="container-fluid">
-  <div class="row min-vh-100">
-    <nav class="col-12 col-md-3 col-lg-2 p-3 bg-body-tertiary border-end">
-      <h2 class="h5 mb-4">Guía Angular</h2>
-      <ul class="nav nav-pills flex-column gap-1">
-        <li class="nav-item">
-          <a class="nav-link" routerLink="/justificacion" routerLinkActive="active">1. Justificación</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" routerLink="/instalacion" routerLinkActive="active">2. Instalación</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" routerLink="/primeros-pasos" routerLinkActive="active">3. Primeros pasos</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" routerLink="/utilizacion" routerLinkActive="active">4. Utilización</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" routerLink="/funcionamiento" routerLinkActive="active">5. Funcionamiento</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" routerLink="/conclusiones" routerLinkActive="active">6. Conclusiones</a>
-        </li>
-      </ul>
+<div class="col-lg-8 mx-auto p-4 py-md-5">
+  <header class="pb-3 mb-4 border-bottom"> <a routerlink="/"
+      class="d-flex align-items-center text-body-emphasis text-decoration-none"> <span class="titulo-guia">Tutorial interactivo
+        de Angular</span> </a>
+    <nav class="nav mt-2">
+      <a class="nav-link ps-0 pe-3" routerLink="/justificacion" routerLinkActive="fw-bold">1. Justificación</a>
+      <a class="nav-link ps-0 pe-3" routerLink="/instalacion" routerLinkActive="fw-bold">2. Instalación</a>
+      <a class="nav-link ps-0 pe-3" routerLink="/primeros-pasos" routerLinkActive="fw-bold">3. Primeros pasos</a>
+      <a class="nav-link ps-0 pe-3" routerLink="/utilizacion" routerLinkActive="fw-bold">4. Utilización</a>
+      <a class="nav-link ps-0 pe-3" routerLink="/funcionamiento" routerLinkActive="fw-bold">5. Funcionamiento</a>
+      <a class="nav-link ps-0 pe-3" routerLink="/conclusiones" routerLinkActive="fw-bold">6. Conclusiones</a>
     </nav>
-
-    <main class="col-12 col-md-9 col-lg-10 p-4">
-      <router-outlet />
-    </main>
-  </div>
+  </header>
+  <main>
+    <router-outlet />
+  </main>
+  <footer class="pt-5 my-5 text-body-secondary border-top">
+    Actividad 2 - Desarrollo de aplicaciones en Red - Curso 2026-2027 </footer>
 </div>
