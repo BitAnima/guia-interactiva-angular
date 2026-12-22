@@ -7,5 +7,5 @@ import { Component, input } from '@angular/core';
   templateUrl: './caja-demo.html',
 })
 export class CajaDemo {
-  box_title = input('Prueba a hacerlo tú mismo')
+  boxTitle = input('Prueba a hacerlo tú mismo')
 }

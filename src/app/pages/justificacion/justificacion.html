@@ -1,1 +1,122 @@
-<p>justificacion works!</p>
+<article>
+  <h1 class="mb-3">1. Justificación: ¿por qué Angular?</h1>
+
+  <p class="lead">
+    Angular es un framework de desarrollo frontend mantenido por Google y basado en TypeScript, orientado a la creación de aplicaciones web de una sola página (SPA). A diferencia de otras librerías centradas únicamente en la interfaz, incluye desde el principio una estructura completa y homogénea para organizar proyectos complejos.
+  </p>
+
+  <h2 class="h4 mt-4">Breve evolución del framework</h2>
+  <p>
+    Su origen se remonta a AngularJS (2010), una versión escrita en JavaScript clásico que popularizó la actualización automática de la vista a partir de los datos. Sin embargo, sus limitaciones de rendimiento llevaron a Google a reescribirlo por completo en 2016 bajo el nombre de Angular (2+), adoptando TypeScript y una arquitectura basada en componentes. Con el paso de las versiones, el framework ha ido simplificando mucho su forma de trabajar: hoy requiere menos archivos de configuración para empezar, permite escribir condiciones y bucles directamente en el HTML de una manera más clara y actualiza automáticamente solo las partes de la pantalla cuyos datos cambian (todo esto lo iremos viendo paso a paso a lo largo del tutorial).
+  </p>
+
+  <h2 class="h4 mt-4 mb-3">Pilares principales</h2>
+  <div class="row g-3">
+    @for (pillar of pillars; track pillar.title) {
+      <div class="col-md-4">
+        <div class="card h-100 border-0 bg-white shadow-sm">
+          <div class="card-body">
+            <h3 class="h6 fw-bold">{{ pillar.title }}</h3>
+            <p class="card-text small text-secondary mb-0">{{ pillar.detail }}</p>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+
+  <h2 class="h4 mt-4">¿Qué aplicaciones tiene y cuándo conviene utilizarlo?</h2>
+  <div class="table-responsive mt-2">
+    <table class="table table-sm bg-white border">
+      <thead class="table-light">
+        <tr>
+          <th>Tipo de aplicación / escenario</th>
+          <th>¿Recomendable?</th>
+          <th>Motivo</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Banca online, intranets, ERPs o paneles de administración complejos</td>
+          <td><strong>Sí</strong></td>
+          <td>Ofrece una estructura homogénea, tipado estricto y gestión de formularios y rutas integrada de serie.</td>
+        </tr>
+        <tr>
+          <td>Plataformas de gestión, correo web o proyectos con varios desarrolladores</td>
+          <td><strong>Sí</strong></td>
+          <td>Sus convenciones claras facilitan que varias personas trabajen sobre el mismo código y lo mantengan a largo plazo.</td>
+        </tr>
+        <tr>
+          <td>Webs estáticas, blogs sencillos o páginas informativas</td>
+          <td><strong>No suele compensar</strong></td>
+          <td>HTML y CSS ligeros o un generador estático añaden menos peso y complejidad.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 class="h4 mt-4">¿Sobre qué lenguajes se apoya?</h2>
+  <p>
+    Angular no sustituye a las tecnologías estándar del navegador, sino que organiza el proyecto separando responsabilidades sobre tres lenguajes principales:
+  </p>
+  <ul>
+    <li><strong>TypeScript:</strong> es el lenguaje donde se programa la lógica de la aplicación. Añade tipos estáticos sobre JavaScript para detectar errores mientras escribimos el código y antes de ejecutarlo en el navegador.</li>
+    <li><strong>HTML:</strong> define la estructura visual de cada vista, ampliado con la sintaxis de plantillas de Angular para enlazar datos, capturar eventos o repetir bloques.</li>
+    <li><strong>CSS (o preprocesadores como SCSS):</strong> controla el diseño y el aspecto visual. Angular permite aplicar estilos globales o limitarlos a un único componente para evitar conflictos.</li>
+  </ul>
+
+  <h2 class="h4 mt-4">Prerrequisitos antes de empezar</h2>
+  <p>
+    Para seguir este tutorial sin bloqueos conviene partir de dos bloques mínimos:
+  </p>
+  <ul>
+    <li><strong>Conocimientos previos:</strong> nociones básicas de HTML, CSS y JavaScript, además de estar familiarizado con conceptos sencillos de programación orientada a objetos (clases, propiedades y métodos).</li>
+    <li><strong>Herramientas necesarias:</strong> tener instalado <strong>Node.js</strong> (que incluye el gestor de paquetes <code>npm</code>), acceso a una terminal y un editor de código como Visual Studio Code. En el siguiente capítulo veremos cómo instalar y comprobar cada una de estas herramientas.</li>
+  </ul>
+
+  <app-caja-demo boxTitle="Pruébalo en vivo: navegación SPA frente a web tradicional">
+    <div class="d-flex flex-wrap gap-2 mb-3">
+      <button
+        type="button"
+        class="btn btn-sm"
+        [class]="spaMode() ? 'btn-dark' : 'btn-outline-secondary'"
+        (click)="spaMode.set(true); reloads.set(0)">
+        Modo SPA (Angular)
+      </button>
+      <button
+        type="button"
+        class="btn btn-sm"
+        [class]="!spaMode() ? 'btn-dark' : 'btn-outline-secondary'"
+        (click)="spaMode.set(false); reloads.set(0)">
+        Web tradicional
+      </button>
+    </div>
+
+    <div class="p-3 bg-light border rounded mb-3 small">
+      <div><strong>Ruta simulada:</strong> <code>{{ simulatedRoute() }}</code></div>
+      <div><strong>Recargas completas de página:</strong> {{ reloads() }}</div>
+      <div class="mt-2">
+        @if (spaMode()) {
+          <span class="text-success">
+            Angular solo reemplaza la vista interna sin volver a pedir el documento HTML entero.
+          </span>
+        } @else {
+          <span class="text-danger">
+            Cada salto solicita una página nueva al servidor y reinicia el navegador.
+          </span>
+        }
+      </div>
+    </div>
+
+    <div class="d-flex flex-wrap gap-2">
+      <button type="button" class="btn btn-outline-dark btn-sm" (click)="simulateChange('/instalacion')">
+        Simular ir a /instalacion
+      </button>
+      <button type="button" class="btn btn-outline-dark btn-sm" (click)="simulateChange('/primeros-pasos')">
+        Simular ir a /primeros-pasos
+      </button>
+      <button type="button" class="btn btn-outline-dark btn-sm" (click)="simulateChange('/utilizacion')">
+        Simular ir a /utilizacion
+      </button>
+    </div>
+  </app-caja-demo>
+</article>
