@@ -3,6 +3,39 @@ body {
   color: #1f2937;
 }
 
+.titulo-guia,
+h1,
+h2,
+h3,
+.card-header {
+  font-family: Consolas, 'Courier New', monospace;
+  letter-spacing: -0.02em;
+}
+
+.titulo-guia {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #111827;
+  border-left: 4px solid #b91c1c;
+  padding-left: 0.75rem;
+}
+
+h1 {
+  font-size: 1.7rem;
+  font-weight: 700;
+}
+
+h2,
+h3 {
+  font-weight: 700;
+}
+
+.lead {
+  font-size: 1.05rem;
+  font-weight: 400;
+  color: #374151;
+}
+
 .nav-link {
   color: #4b5563;
 }
@@ -10,13 +43,4 @@ body {
 .nav-link:hover,
 .nav-link.fw-bold {
   color: #b91c1c;
-}
-
-.titulo-guia {
-  font-size: 1.75rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: #111827;
-  border-left: 4px solid #b91c1c; padding-left: 0.65rem;
-  font-family: Consolas, monospace;
 }
