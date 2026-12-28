@@ -1,1 +1,177 @@
-<p>primeros-pasos works!</p>
+<article>
+  <h1 class="mb-3">3. Primeros pasos: tu primer «Hola, mundo»</h1>
+
+  <p class="lead">
+    Con el entorno preparado, en este capítulo creamos un proyecto base desde cero, arrancamos el servidor local y damos el paso de un texto estático a una vista interactiva usando los distintos tipos de enlace de datos (<em>data binding</em>) de Angular.
+  </p>
+
+  <h2 class="h4 mt-4">1. Crear el proyecto base y arrancarlo</h2>
+  <p>
+    Abre una terminal en la carpeta donde quieras guardar tu aplicación y ejecuta el asistente de Angular CLI (puedes usar <code>ng new</code> si lo instalaste de forma global o <code>npx</code> si prefieres no instalarlo globalmente):
+  </p>
+  <pre class="bg-light border rounded p-2 mt-2 mb-2 small"><code>npx &#64;angular/cli new hola-angular
+cd hola-angular
+npm start</code></pre>
+  <p>
+    Durante la creación, el asistente plantea varias preguntas de configuración inicial. Para una aplicación SPA clásica que se ejecute únicamente en el navegador, la configuración más sencilla es elegir <strong>CSS</strong> como sistema de hojas de estilo, responder <strong>No</strong> a Server-Side Rendering (SSR) / SSG y dejar sin marcar las integraciones opcionales de IA si las ofrece tu versión.
+  </p>
+  <p>
+    Al ejecutar <code>npm start</code> (que por debajo lanza <code>ng serve</code>), Angular compila el proyecto y levanta un servidor local en <code>http://localhost:4200/</code> con recarga en caliente (<em>Live Reload</em>): cada vez que guardas un archivo, el navegador se actualiza solo.
+  </p>
+
+  <h2 class="h4 mt-4">2. Escribir tu primer «Hola, mundo»</h2>
+  <p>
+    En lugar de editar un único archivo HTML gigante, en Angular cada vista está formada como mínimo por una clase TypeScript (lógica y datos) y una plantilla HTML (lo que ve el usuario). Para sustituir la pantalla de bienvenida inicial, basta con modificar dos archivos dentro de <code>src/app/</code>:
+  </p>
+  <ul>
+    <li><strong>En <code>src/app/app.ts</code></strong> defines el dato que quieres mostrar:</li>
+  </ul>
+  <pre class="bg-light border rounded p-2 mt-1 mb-3 small"><code>import &#123; Component &#125; from '&#64;angular/core';
+
+&#64;Component(&#123;
+  selector: 'app-root',
+  templateUrl: './app.html',
+&#125;)
+export class App &#123;
+  title = 'mundo';
+&#125;</code></pre>
+  <ul>
+    <li><strong>En <code>src/app/app.html</code></strong> lo imprimes entre dobles llaves (interpolación):</li>
+  </ul>
+  <pre ngNonBindable class="bg-light border rounded p-2 mt-1 mb-2 small"><code>&lt;h1&gt;Hola, {{ title }}&lt;/h1&gt;
+&lt;p&gt;Mi primera aplicación Angular está en marcha.&lt;/p&gt;</code></pre>
+  <div class="alert alert-light border small mt-3">
+    <strong>Por qué no necesitas enlazar el archivo a mano:</strong> el decorador <code>&#64;Component</code> conecta la clase <code>App</code> con su plantilla mediante <code>templateUrl</code>. En cuanto guardas ambos archivos, el navegador pasa a mostrar <em>«Hola, mundo»</em> automáticamente.
+  </div>
+
+  <h2 class="h4 mt-4">3. Dar el salto: los cuatro tipos de Data Binding</h2>
+  <p>
+    Una vez que sabes mostrar un valor fijo, el siguiente paso para salir del nivel básico es conectar lo que ocurre en pantalla con los datos de TypeScript. Angular resume esa comunicación en cuatro sintaxis:
+  </p>
+  <div class="table-responsive mt-2">
+    <table class="table table-sm bg-white border small">
+      <thead class="table-light">
+        <tr>
+          <th>Tipo</th>
+          <th>Sintaxis</th>
+          <th>Dirección</th>
+          <th>Ejemplo de uso</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Interpolación</td>
+          <td><code ngNonBindable>{{ valor }}</code></td>
+          <td>TS → HTML</td>
+          <td>Mostrar texto dinámico dentro de un título o párrafo.</td>
+        </tr>
+        <tr>
+          <td><em>Property binding</em></td>
+          <td><code>[propiedad]="valor"</code></td>
+          <td>TS → HTML</td>
+          <td>Activar o desactivar un botón con <code>[disabled]</code> o marcar una casilla con <code>[checked]</code>.</td>
+        </tr>
+        <tr>
+          <td><em>Event binding</em></td>
+          <td><code>(evento)="metodo()"</code></td>
+          <td>HTML → TS</td>
+          <td>Ejecutar código cuando el usuario pulsa un botón (<code>(click)</code>) o cambia un campo (<code>(change)</code>).</td>
+        </tr>
+        <tr>
+          <td>Enlace bidireccional</td>
+          <td><code>[(ngModel)]="valor"</code></td>
+          <td>TS ↔ HTML</td>
+          <td>Sincronizar un campo de texto con una variable (requiere importar <code>FormsModule</code>).</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    La sintaxis clásica <code>[(ngModel)]</code> combina corchetes y paréntesis —suele apodarse <em>banana in a box</em>— para leer y escribir al mismo tiempo sobre una propiedad. Cuando trabajamos con <em>signals</em> (el modelo reactivo moderno de Angular), es habitual separarlo en <code>[ngModel]="dato()"</code> y <code>(ngModelChange)="dato.set($event)"</code> para dejar explícito el flujo de entrada y salida.
+  </p>
+
+  <h2 class="h4 mt-4">4. Un «Hola, mundo» interactivo</h2>
+  <p>
+    En la primera caja conviven los cuatro mecanismos a la vez: el campo de texto actualiza la <em>signal</em>&nbsp;<code>greetingName</code>, la casilla alterna <code>showUppercase</code>, un valor derivado con <code>computed()</code> calcula el saludo final (<code>displayName</code>) y el botón <em>Reiniciar</em> se desactiva automáticamente mediante <code>[disabled]</code> mientras todo está en su estado inicial.
+  </p>
+
+  <app-caja-demo boxTitle="Ejemplo guiado en vivo: Hola, mundo interactivo">
+    <div class="row g-3 align-items-end">
+      <div class="col-md-7">
+        <label class="form-label small fw-semibold mb-1" for="greetingInput">
+          ¿A quién saludamos?
+        </label>
+        <input
+          id="greetingInput"
+          type="text"
+          class="form-control form-control-sm"
+          placeholder="Escribe un nombre..."
+          [ngModel]="greetingName()"
+          (ngModelChange)="greetingName.set($event)" />
+      </div>
+      <div class="col-md-5">
+        <div class="form-check mb-1">
+          <input
+            id="uppercaseToggle"
+            class="form-check-input"
+            type="checkbox"
+            [checked]="showUppercase()"
+            (change)="showUppercase.set(!showUppercase())" />
+          <label class="form-check-label small" for="uppercaseToggle">
+            Mostrar en mayúsculas
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="p-3 bg-light border rounded my-3">
+      <p class="h5 mb-1">¡Hola, {{ displayName() }}!</p>
+      @if (greetingsCount() > 0) {
+        <p class="small text-success mb-0">
+          Has lanzado este saludo <strong>{{ greetingsCount() }}</strong> {{ greetingsCount() === 1 ? 'vez' : 'veces' }}.
+        </p>
+      } @else {
+        <p class="small text-secondary mb-0">
+          Escribe tu nombre o pulsa «Saludar» para probar el enlace de eventos.
+        </p>
+      }
+    </div>
+
+    <div class="d-flex flex-wrap gap-2">
+      <button type="button" class="btn btn-dark btn-sm" (click)="sendGreeting()">
+        Saludar
+      </button>
+      <button
+        type="button"
+        class="btn btn-outline-secondary btn-sm"
+        [disabled]="isInitialState()"
+        (click)="resetDemo()">
+        Reiniciar
+      </button>
+    </div>
+  </app-caja-demo>
+
+  <app-caja-demo boxTitle="Reto práctico: edita código Angular real">
+    <p class="small mb-2">
+      Para probar Angular escribiendo tú mismo el código sin salir de esta página, puedes abrir un proyecto mínimo en StackBlitz:
+    </p>
+    <ol class="small mb-3">
+      <li>Cambia el valor de <code>title</code> en el archivo <code>.ts</code> por tu nombre.</li>
+      <li>Añade un segundo párrafo en el archivo <code>.html</code> usando interpolación (<code ngNonBindable>{{ ... }}</code>).</li>
+      <li>Comprueba cómo se actualiza la vista previa al editar.</li>
+    </ol>
+
+    <button
+      type="button"
+      class="btn btn-dark btn-sm"
+      (click)="showEditor.set(!showEditor())">
+      {{ showEditor() ? 'Ocultar editor' : 'Abrir editor interactivo (StackBlitz)' }}
+    </button>
+
+    @if (showEditor()) {
+      <div class="alert alert-light border small mt-3 mb-0">
+        <strong>Editor pendiente de enlazar:</strong> cuando tengas creado el proyecto mínimo en StackBlitz, pega aquí la etiqueta <code>&lt;iframe&gt;</code> (con una URL fija en <code>src="..."</code> para no necesitar <code>DomSanitizer</code>).
+      </div>
+    }
+  </app-caja-demo>
+</article>
