@@ -1,1 +1,160 @@
-<p>instalacion works!</p>
+<article>
+    <h1 class="mb-3">2. Instalación y configuración del entorno</h1>
+
+    <p class="lead">
+        Antes de escribir nuestra primera línea de código hace falta preparar el ordenador con unas pocas herramientas
+        base. En este capítulo veremos qué se instala, cómo comprobar las versiones y qué rutas o variables conviene
+        conocer si surge algún fallo.
+    </p>
+
+    <h2 class="h4 mt-4">¿Se precisa instalación?</h2>
+    <p>
+        Depende de quién utilice la aplicación. Para <strong>desarrollar</strong> un proyecto en Angular sí es necesario
+        instalar herramientas locales en el equipo (básicamente Node.js y el asistente de línea de comandos de Angular).
+        En cambio, la persona que visita la web una vez publicada <strong>no instala nada</strong>: el navegador solo
+        descarga archivos HTML, CSS y JavaScript estándar ya compilados.
+    </p>
+
+    <h2 class="h4 mt-4">Versiones necesarias</h2>
+    <p>
+        Para trabajar con Angular se necesitan tres piezas compatibles entre sí:
+    </p>
+    <ul>
+        <li><strong>Node.js (versión LTS):</strong> es el entorno que permite ejecutar las herramientas de desarrollo
+            fuera del navegador. Conviene elegir siempre la rama <em>LTS</em> (soporte a largo plazo) compatible con la
+            versión de Angular que vayas a utilizar; puedes comprobar esa tabla en la documentación oficial de Angular.
+        </li>
+        <li><strong>npm:</strong> es el gestor de paquetes que descarga librerías (como el propio Angular o Bootstrap).
+            No se instala aparte porque ya viene incluido con Node.js.</li>
+        <li><strong>Angular CLI:</strong> es la herramienta de terminal para crear proyectos, generar componentes y
+            levantar el servidor de pruebas. Como referencia, este tutorial se ha construido con la versión
+            <code>22.3.2</code> de <code>&#64;angular/cli</code>.</li>
+    </ul>
+
+    <h2 class="h4 mt-4">Pasos para instalar el entorno</h2>
+    <ol>
+        <li class="mb-2">
+            <strong>Instalar Node.js (LTS):</strong> descárgalo desde la web oficial de Node.js (<em>nodejs.org</em>) y
+            completa el asistente dejando marcadas las opciones por defecto para que incluya <code>npm</code> y
+            configure el acceso desde terminal.
+        </li>
+        <li class="mb-2">
+            <strong>Comprobar Node.js y npm:</strong> abre una terminal nueva (en Windows puedes usar PowerShell o la
+            terminal integrada de VS Code) y ejecuta:
+            <pre class="bg-light border rounded p-2 mt-2 mb-0 small"><code>node -v
+npm -v</code></pre>
+            Si ambos comandos devuelven un número de versión, la base está lista.
+        </li>
+        <li class="mb-2">
+            <strong>Disponer de Angular CLI:</strong> existen dos formas de usarlo. La primera es instalarlo de manera
+            global en el equipo:
+            <pre class="bg-light border rounded p-2 mt-2 mb-2 small"><code>npm install -g &#64;angular/cli
+ng version</code></pre>
+            La segunda opción —muy útil si no quieres tocar instalaciones globales o si tu terminal no reconoce el
+            comando <code>ng</code>— es ejecutarlo directamente con <code>npx</code> (incluido junto a
+            <code>npm</code>), que descarga y lanza la herramienta bajo demanda:
+            <pre class="bg-light border rounded p-2 mt-2 mb-0 small"><code>npx &#64;angular/cli version</code></pre>
+        </li>
+        <li class="mb-2">
+            <strong>Preparar el editor de código:</strong> instala Visual Studio Code (u otro editor similar). De forma
+            opcional, puedes añadir la extensión <em>Angular Language Service</em> para obtener autocompletado y avisos
+            de errores dentro de las plantillas HTML.
+        </li>
+    </ol>
+
+    <div class="alert alert-light border small mt-3">
+        <strong>Problema frecuente en Windows (PowerShell):</strong> en algunos equipos, al ejecutar <code>ng</code>
+        puede aparecer un error de permisos sobre ejecución de scripts o un mensaje indicando que el comando no se
+        reconoce. Usar <code>npx &#64;angular/cli ...</code> o <code>npm start</code> suele evitar el bloqueo sin
+        necesidad de cambiar políticas de seguridad del sistema.
+    </div>
+
+    <h2 class="h4 mt-4">Rutas y variables de entorno a tener en cuenta</h2>
+    <p>
+        La principal variable de entorno que interviene es <strong><code>PATH</code></strong>, que le indica al sistema
+        operativo en qué carpetas buscar los programas que escribes en la terminal. Si tras instalar Node.js o Angular
+        CLI el sistema dice que no reconoce <code>node</code>, <code>npm</code> o <code>ng</code>, normalmente se debe a
+        que esa ruta no está registrada en <code>PATH</code> (o a que hace falta cerrar y volver a abrir la terminal
+        tras la instalación).
+    </p>
+    <p>
+        Para empezar con Angular no hace falta crear ninguna variable de entorno propia en el sistema operativo. En
+        aplicaciones reales, los valores que cambian entre desarrollo y producción (como la dirección de un servidor
+        API) suelen guardarse en archivos de configuración del propio proyecto.
+    </p>
+
+    <div class="table-responsive mt-2">
+        <table class="table table-sm bg-white border small">
+            <thead class="table-light">
+                <tr>
+                    <th>Ruta / carpeta</th>
+                    <th>Dónde está</th>
+                    <th>Para qué sirve</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>%AppData%\npm</code></td>
+                    <td>Sistema (Windows)</td>
+                    <td>Ubicación habitual donde <code>npm</code> guarda herramientas instaladas de forma global, como
+                        <code>ng</code>.</td>
+                </tr>
+                <tr>
+                    <td><code>node_modules/</code></td>
+                    <td>Raíz del proyecto</td>
+                    <td>Dependencias descargadas. Ocupa bastante espacio y no se sube al repositorio (se incluye en
+                        <code>.gitignore</code>).</td>
+                </tr>
+                <tr>
+                    <td><code>src/</code></td>
+                    <td>Raíz del proyecto</td>
+                    <td>Código fuente de la aplicación: vistas, componentes, estilos y rutas.</td>
+                </tr>
+                <tr>
+                    <td><code>public/</code></td>
+                    <td>Raíz del proyecto</td>
+                    <td>Recursos estáticos que se sirven tal cual (imágenes, iconos o audio).</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h2 class="h4 mt-4">¿Necesita base de datos?</h2>
+    <p>
+        <strong>No.</strong> Angular se ejecuta íntegramente en el navegador del usuario (<em>frontend</em>), por lo que
+        no requiere instalar ningún motor de base de datos ni tener un servidor de datos encendido para funcionar. Si
+        una aplicación necesita guardar información de forma persistente (usuarios, pedidos o formularios), Angular se
+        comunica mediante peticiones HTTP con un servidor externo (<em>backend</em>) o una API que es quien gestiona la
+        base de datos.
+    </p>
+
+    <p class="mt-4">
+        Antes de pasar a crear el primer proyecto, puedes usar la siguiente lista de comprobación para verificar que
+        tienes todo listo:
+    </p>
+
+    <app-caja-demo boxTitle="Pruébalo tú mismo: checklist del entorno">
+        <p class="small text-secondary mb-3"> Pasos completados: {{completedCount() }} de {{steps().length }}</p>
+        @for (step of steps(); track step.id) {
+        <div class="form-check mb-2">
+            <input class="form-check-input" type="checkbox" [id]="step.id" [checked]="step.done"
+                (change)="toggleStep(step.id)">
+            <label class="form-check-label" [attr.for]="step.id">
+                {{ step.label }}
+                @if (step.command) {
+                <code class="ms-2">{{ step.command }}</code>
+                }
+            </label>
+        </div>
+        }
+        @if (isReady()) {
+        <div class="alert alert-success py-2 small mt-3 mb-0">
+            Entorno listo: ya puedes crear tu primer proyecto Angular en el siguiente capítulo.
+        </div>
+        } @else {
+        <div class="alert alert-light border py-2 small mt-3 mb-0">
+            Completa y marca los pasos anteriores para confirmar que tienes todo preparado.
+        </div>
+        }
+    </app-caja-demo>
+</article>
