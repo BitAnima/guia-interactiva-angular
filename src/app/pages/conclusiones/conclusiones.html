@@ -1,1 +1,42 @@
-<p>conclusiones works!</p>
+<article>
+  <h1 class="mb-3">6. Conclusiones</h1>
+
+  <p class="lead">
+    Con este último capítulo cerramos el recorrido por los fundamentos de Angular. El objetivo no ha sido cubrir todo el framework, sino dejar una base clara y funcional para empezar a trabajar en aplicaciones web de una sola página.
+  </p>
+
+  <h2 class="h4 mt-4">1. Balance de lo aprendido y alcance del tutorial</h2>
+  <p>
+    El alcance del tutorial es inicial e intermedio, centrado en aplicaciones del lado del cliente (<em>frontend</em>) sin servidor propio ni base de datos. Al terminar los seis apartados, ya se cuenta con lo necesario para:
+  </p>
+  <ul>
+    <li>Preparar el entorno de desarrollo con Node.js y crear proyectos nuevos usando <code>npx &#64;angular/cli</code>.</li>
+    <li>Organizar una aplicación en componentes <em>standalone</em> separando lógica (<code>.ts</code>), plantilla (<code>.html</code>) y estilos (<code>.css</code>).</li>
+    <li>Configurar la navegación entre vistas con <code>app.routes.ts</code>, <code>routerLink</code> y <code>&lt;router-outlet /&gt;</code>.</li>
+    <li>Gestionar estado reactivo sencillo con <code>signal()</code> y usar la sintaxis moderna de plantillas (<code>&#64;for</code>, <code>&#64;if</code>, <code>&#64;empty</code> y <code>[(ngModel)]</code>).</li>
+    <li>Construir y probar en local una mini aplicación funcional (la lista de tareas del capítulo 4) y entender qué archivos genera la compilación final en <code>dist/</code>.</li>
+  </ul>
+
+  <h2 class="h4 mt-4">2. Ventajas y dificultades al empezar</h2>
+  <p>
+    Lo que más se agradece de Angular es el orden que impone desde el primer momento. Tener una estructura de carpetas parecida en todos los proyectos, contar con el enrutador y las herramientas de consola integradas, y poder apoyarse en TypeScript para detectar errores antes de abrir el navegador ayuda bastante a no perderse cuando la aplicación empieza a crecer. Además, el enfoque actual con componentes <em>standalone</em> y Signals reduce bastante el código repetitivo que tenían versiones antiguas.
+  </p>
+  <p>
+    Por otro lado, la curva de entrada se nota más que al empezar solo con HTML y JavaScript. En los primeros pasos cuesta acostumbrarse a la configuración de la terminal en Windows (por ejemplo, cuando PowerShell bloquea o no reconoce <code>ng</code>), a recordar que cada componente o módulo como <code>FormsModule</code> debe declararse en <code>imports</code>, y a interpretar errores del compilador de plantillas como <code>NG5002</code> cuando se escriben llaves o arrobas dentro de ejemplos de código en el HTML.
+  </p>
+
+  <h2 class="h4 mt-4">3. Siguientes pasos para continuar</h2>
+  <p>
+    A partir de esta base, el camino natural para seguir avanzando en Angular pasa por incorporar los elementos habituales de una aplicación completa:
+  </p>
+  <ul>
+    <li><strong>Peticiones HTTP a APIs:</strong> usar <code>HttpClient</code> para leer y enviar datos a un servidor externo en lugar de mantenerlos solo en memoria.</li>
+    <li><strong>Servicios compartidos:</strong> extraer la lógica de datos a servicios e inyectarlos en varios componentes mediante <code>inject()</code>.</li>
+    <li><strong>Formularios reactivos:</strong> pasar de <code>[(ngModel)]</code> a <code>ReactiveFormsModule</code> cuando haga falta validar campos con reglas más completas.</li>
+    <li><strong>Despliegue en producción:</strong> generar la versión final con <code>npm run build</code> y publicar el contenido de <code>dist/</code> en un servidor o hosting estático configurando correctamente la redirección de rutas SPA.</li>
+  </ul>
+
+  <div class="alert alert-light border small mt-4 mb-0">
+    Con todo lo visto en este tutorial ya dispones de una base práctica para experimentar, modificar los ejemplos y continuar ampliando tus propias aplicaciones con Angular.
+  </div>
+</article>
