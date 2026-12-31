@@ -1,1 +1,105 @@
-<p>utilizacion works!</p>
+<article>
+  <h1 class="mb-3">4. Utilización: tu primera aplicación de ejemplo</h1>
+
+  <p class="lead">
+    Una vez que el proyecto arranca con un «Hola, mundo», el siguiente paso es crear una funcionalidad real y sencilla. En este capítulo construimos una lista de tareas paso a paso para ver cómo se conectan los datos, los eventos y la plantilla HTML.
+  </p>
+
+  <h2 class="h4 mt-4">1. Generar un componente nuevo</h2>
+  <p>
+    En lugar de meter toda la lógica dentro de <code>app.ts</code>, lo habitual en Angular es crear un componente aparte para cada parte de la aplicación. Desde la terminal, en la raíz del proyecto, ejecuta:
+  </p>
+  <pre class="bg-light border rounded p-2 mt-2 mb-3 small"><code>npx &#64;angular/cli generate component tareas</code></pre>
+  <p>
+    Este comando crea la carpeta <code>src/app/tareas/</code> con tres archivos principales: <code>tareas.ts</code> (lógica), <code>tareas.html</code> (plantilla) y <code>tareas.css</code> (estilos). Si todavía no vas a escribir pruebas unitarias, puedes añadir <code>--skip-tests</code> al final del comando para que no genere el fichero <code>.spec.ts</code>.
+  </p>
+
+  <h2 class="h4 mt-4">2. Lógica básica en tareas.ts</h2>
+  <p>
+    Para guardar la lista de tareas de forma reactiva usamos <code>signal()</code>. Así, cada vez que añadimos, marcamos o borramos un elemento con <code>.update()</code>, Angular actualiza solo la parte de la pantalla que ha cambiado. También importamos <code>FormsModule</code> en el array <code>imports</code> para poder enlazar el campo de texto con <code>[(ngModel)]</code>.
+  </p>
+  <p>
+    Toda la lógica cabe en tres métodos sencillos: <code>addTask()</code> añade una tarea si el texto no está vacío, <code>toggleTask(id)</code> invierte su estado usando <code>.map()</code> y <code>removeTask(id)</code> la descarta con <code>.filter()</code>. En los tres casos se devuelve un array nuevo para que la signal detecte el cambio.
+  </p>
+
+  <p class="small fw-semibold mb-1"><code>src/app/tareas/tareas.ts</code></p>
+  <pre class="bg-light border rounded p-2 mt-1 mb-3 small"><code>{{ tareasTsCode }}</code></pre>
+
+  <h2 class="h4 mt-4">3. Plantilla tareas.html</h2>
+  <p>
+    En el archivo HTML conectamos la interfaz con las propiedades y métodos de la clase:
+  </p>
+
+  <p class="small fw-semibold mb-1"><code>src/app/tareas/tareas.html</code></p>
+  <pre class="bg-light border rounded p-2 mt-1 mb-3 small"><code>{{ tareasHtmlCode }}</code></pre>
+
+  <ul>
+    <li><strong><code>[(ngModel)]</code>:</strong> enlaza en doble sentido el valor del campo de texto con la variable <code>newTaskText</code>.</li>
+    <li><strong><code>(click)</code>, <code>(keyup.enter)</code> y <code>(change)</code>:</strong> escuchan acciones del usuario (pulsar el botón, apretar Enter o marcar una casilla) y llaman al método correspondiente.</li>
+    <li><strong><code>[checked]</code> y <code>[class.text-decoration-line-through]</code>:</strong> actualizan el estado de la casilla y tachan el texto automáticamente cuando <code>task.done</code> es verdadero.</li>
+    <li><strong><code>&#64;for</code> y <code>&#64;empty</code>:</strong> recorren la lista usando <code>track task.id</code> para identificar cada fila y muestran un mensaje alternativo cuando no queda ninguna tarea.</li>
+  </ul>
+
+  <h2 class="h4 mt-4">4. Mostrar el componente en app.html y probar en local</h2>
+  <p>
+    Para ver el componente en pantalla hay que hacer dos cosas: registrarlo en <code>imports</code> dentro de <code>src/app/app.ts</code> y colocar su selector <code>&lt;app-tareas /&gt;</code> en <code>src/app/app.html</code>.
+  </p>
+
+  <p class="small fw-semibold mb-1"><code>src/app/app.ts</code></p>
+  <pre class="bg-light border rounded p-2 mt-1 mb-3 small"><code>{{ appUsageTsCode }}</code></pre>
+
+  <p class="small fw-semibold mb-1"><code>src/app/app.html</code></p>
+  <pre class="bg-light border rounded p-2 mt-1 mb-3 small"><code>{{ appUsageHtmlCode }}</code></pre>
+
+  <p>
+    Después, arranca el servidor de desarrollo con <code>npm start</code> y abre <code>http://localhost:4200/</code>. Cada vez que guardes cambios en el editor, el navegador se recarga automáticamente. Si algo falla, conviene mirar dos sitios: la terminal (donde salen los errores de compilación y de plantillas) y la consola del navegador pulsando <code>F12</code> (para ver errores en tiempo de ejecución).
+  </p>
+
+  <div class="alert alert-light border small">
+    <strong>Fallo habitual al empezar:</strong> si usas <code>[(ngModel)]</code> sin añadir <code>FormsModule</code> en <code>imports</code>, o colocas <code>&lt;app-tareas /&gt;</code> sin importar la clase <code>Tareas</code> en <code>app.ts</code>, el compilador mostrará un error indicando que no reconoce la directiva o la etiqueta.
+  </div>
+
+  <app-caja-demo boxTitle="Aplicación de ejemplo: lista de tareas">
+    <div class="input-group mb-3">
+      <input
+        type="text"
+        class="form-control"
+        placeholder="Escribe una tarea nueva..."
+        [(ngModel)]="newTaskText"
+        (keyup.enter)="addTask()">
+      <button type="button" class="btn btn-dark" (click)="addTask()">
+        Añadir
+      </button>
+    </div>
+
+    @for (task of tasks(); track task.id) {
+      <div class="d-flex align-items-center justify-content-between border rounded px-3 py-2 mb-2 bg-white">
+        <div class="form-check mb-0">
+          <input
+            class="form-check-input"
+            type="checkbox"
+            [id]="'task-' + task.id"
+            [checked]="task.done"
+            (change)="toggleTask(task.id)">
+          <label
+            class="form-check-label"
+            [attr.for]="'task-' + task.id"
+            [class.text-decoration-line-through]="task.done"
+            [class.text-secondary]="task.done">
+            {{ task.text }}
+          </label>
+        </div>
+        <button
+          type="button"
+          class="btn btn-outline-danger btn-sm"
+          (click)="removeTask(task.id)">
+          Eliminar
+        </button>
+      </div>
+    } @empty {
+      <div class="alert alert-light border py-2 small mb-0">
+        No hay tareas en la lista. Escribe una arriba y pulsa «Añadir» o Enter.
+      </div>
+    }
+  </app-caja-demo>
+</article>
