@@ -1,1 +1,103 @@
-<p>funcionamiento works!</p>
+<article>
+  <h1 class="mb-3">5. Funcionamiento interno de Angular</h1>
+
+  <p class="lead">
+    Después de ver cómo se crea y se usa un componente, conviene entender qué pasa por debajo cuando abrimos la aplicación en el navegador, cómo se organizan los ficheros y cómo se conectan unas piezas con otras.
+  </p>
+
+  <h2 class="h4 mt-4">1. Sobre qué actúa el framework y flujo de arranque</h2>
+  <p>
+    En una SPA, Angular no sirve un archivo HTML distinto para cada página. Todo arranca sobre un único documento (<code>src/index.html</code>) y el framework se encarga de rellenar y sustituir las vistas dentro del navegador siguiendo este recorrido:
+  </p>
+
+  <pre class="bg-light border rounded p-2 mt-2 mb-3 small"><code>{{ startupFlow }}</code></pre>
+
+  <p class="small fw-semibold mb-1"><code>src/index.html</code> (punto de entrada en el navegador)</p>
+  <pre class="bg-light border rounded p-2 mt-1 mb-3 small"><code>{{ indexHtmlCode }}</code></pre>
+  <p>
+    La etiqueta <code>&lt;app-root&gt;&lt;/app-root&gt;</code> llega vacía al navegador. Es el hueco donde Angular monta la aplicación entera cuando se ejecuta el JavaScript compilado.
+  </p>
+
+  <p class="small fw-semibold mb-1"><code>src/main.ts</code> (arranque de Angular)</p>
+  <pre class="bg-light border rounded p-2 mt-1 mb-3 small"><code>{{ mainTsCode }}</code></pre>
+  <p>
+    La función <code>bootstrapApplication</code> inicia el componente raíz <code>App</code> junto con la configuración de <code>app.config.ts</code> (donde se registra el enrutador mediante <code>provideRouter(routes)</code>). Dentro de <code>src/app/app.html</code>, la cabecera y el pie se mantienen fijos y la etiqueta <code>&lt;router-outlet /&gt;</code> actúa como marcador donde aparece el capítulo que coincide con la URL actual.
+  </p>
+
+  <p class="small fw-semibold mb-1"><code>src/app/app.routes.ts</code> (mapa de rutas)</p>
+  <pre class="bg-light border rounded p-2 mt-1 mb-3 small"><code>{{ appRoutesCode }}</code></pre>
+
+  <p>
+    Al ejecutar <code>npm run build</code> para preparar la entrega o subir la web a un servidor, Angular compila todo el código TypeScript, las plantillas HTML y los estilos CSS a archivos estándar dentro de la carpeta <code>dist/</code> (en concreto, <code>dist/guia-interactiva-angular/browser/</code>). El navegador del usuario final solo descarga y ejecuta esos archivos HTML, CSS y JS ya generados.
+  </p>
+
+  <h2 class="h4 mt-4">2. Cómo se editan y organizan los ficheros</h2>
+  <p>
+    Cada componente separa tres responsabilidades en archivos distintos para que sea más fácil leer y modificar una parte sin romper el resto. Además, en este tutorial se han separado las vistas de cada capítulo (<code>src/app/pages/</code>) de los componentes reutilizables (<code>src/app/components/</code>).
+  </p>
+
+  <div class="table-responsive mt-2">
+    <table class="table table-sm bg-white border small">
+      <thead class="table-light">
+        <tr>
+          <th>Archivo / extensión</th>
+          <th>Qué contiene</th>
+          <th>Ejemplo en este tutorial</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>.ts</code></td>
+          <td>Clase del componente, propiedades, <code>signal()</code>, métodos y metadatos del decorador <code>&#64;Component</code>.</td>
+          <td><code>src/app/pages/utilizacion/utilizacion.ts</code></td>
+        </tr>
+        <tr>
+          <td><code>.html</code></td>
+          <td>Plantilla de la vista: etiquetas HTML, interpolaciones, enlaces de eventos y bloques <code>&#64;for</code> o <code>&#64;if</code>.</td>
+          <td><code>src/app/pages/utilizacion/utilizacion.html</code></td>
+        </tr>
+        <tr>
+          <td><code>.css</code></td>
+          <td>Estilos propios de ese componente, aislados para no afectar al resto de páginas.</td>
+          <td><code>src/app/pages/utilizacion/utilizacion.css</code></td>
+        </tr>
+        <tr>
+          <td><code>src/app/app.routes.ts</code></td>
+          <td>Relación entre cada dirección (<code>path</code>), el componente que se carga y el título de la pestaña.</td>
+          <td>Ruta <code>'utilizacion'</code> asociada a <code>Utilizacion</code></td>
+        </tr>
+        <tr>
+          <td><code>angular.json</code></td>
+          <td>Configuración del proyecto: archivo de entrada, estilos globales, carpeta de recursos y opciones de compilación.</td>
+          <td>Inclusión de Bootstrap y <code>src/styles.css</code></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>
+    Cuando una regla CSS se escribe en el archivo <code>.css</code> de un componente, Angular la aplica solo a esa vista. En cambio, los estilos comunes a toda la aplicación (como Bootstrap o el fondo y los colores de la cabecera) se cargan de forma global desde <code>angular.json</code> y <code>src/styles.css</code>.
+  </p>
+
+  <h2 class="h4 mt-4">3. Cómo se referencian archivos y componentes entre sí</h2>
+  <p>
+    Dentro de un mismo componente, el enlace se hace en el decorador <code>&#64;Component</code> mediante <code>templateUrl</code> y <code>styleUrl</code>, que apuntan directamente a los archivos <code>.html</code> y <code>.css</code> situados en la misma carpeta.
+  </p>
+  <p>
+    Cuando un componente quiere reutilizar otro distinto (al trabajar con componentes <em>standalone</em>), se siguen tres pasos: el componente hijo declara su <code>selector</code>, el padre importa su clase TypeScript y la añade al array <code>imports</code>, y finalmente usa esa etiqueta en su HTML. Un ejemplo real de este mismo tutorial es el componente <code>CajaDemo</code>:
+  </p>
+
+  <p class="small fw-semibold mb-1"><code>src/app/components/caja-demo/caja-demo.ts</code></p>
+  <pre class="bg-light border rounded p-2 mt-1 mb-3 small"><code>{{ cajaDemoTsCode }}</code></pre>
+
+  <p class="small fw-semibold mb-1">Uso desde un capítulo</p>
+  <pre class="bg-light border rounded p-2 mt-1 mb-3 small"><code>{{ cajaDemoUsageCode }}</code></pre>
+
+  <p>
+    Todo el contenido que se escribe entre <code>&lt;app-caja-demo&gt;</code> y <code>&lt;/app-caja-demo&gt;</code> se inserta donde el archivo <code>caja-demo.html</code> tiene la etiqueta <code>&lt;ng-content /&gt;</code>, evitando repetir la misma estructura de tarjeta en varios capítulos.
+  </p>
+
+  <div class="alert alert-light border small">
+    <strong>Referencias desde otras aplicaciones:</strong> entre archivos del propio proyecto Angular se utilizan imports de TypeScript y selectores propios como <code>&lt;app-caja-demo&gt;</code>. Desde aplicaciones externas no se importan estos ficheros <code>.ts</code> o <code>.html</code> directamente: una vez compilada y publicada la carpeta <code>dist/</code>, se accede a la aplicación mediante su URL o se intercambian datos con un backend a través de peticiones HTTP (API REST).
+  </div>
+</article>
